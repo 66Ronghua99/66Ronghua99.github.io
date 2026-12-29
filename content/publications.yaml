@@ -1,0 +1,148 @@
+# ==============================================================================
+# 论文列表 (Publications & Preprints)
+# 新增论文时，在对应位置粘贴一个 YAML 块即可。
+# status: "published"（已录用/发表）或 "preprint"（预印本/在投）
+# 你的名字（profile.yaml 中的 highlightAuthor）会自动加粗显示。
+# ==============================================================================
+
+- title: "Can a Single Message Paralyze the AI Infrastructure? The Rise of AbO-DDoS Attacks through Targeted Mobius Injection"
+  authors:
+    - "Zi Liang"
+    - "Ronghua Li"
+    - "Yanyun Wang"
+    - "Qingqing Ye"
+    - "Haibo Hu"
+  venue: "NDSS 2027"
+  tier: "CCF-A"
+  year: 2027
+  status: "published"
+  links: {}
+
+- title: "MAppPrint: Robust and Real-time Mobile App Fingerprinting via Traffic Behavior Causal Graphs"
+  authors:
+    - "Tao Duan"
+    - "Junzhou Zhao"
+    - "Jianglong Li"
+    - "Ronghua Li"
+    - "Youqian Zhang"
+    - "Nuo Xu"
+    - "Pinghui Wang"
+    - "Haibo Hu"
+  venue: "NDSS 2027"
+  tier: "CCF-A"
+  year: 2027
+  status: "published"
+  links:
+    arxiv: "https://arxiv.org/abs/2610.22148"
+
+- title: "Towards Preference-aligned Smart Home Conflict Resolution"
+  authors:
+    - "Ronghua Li"
+    - "Haibo Hu"
+    - "Zi Liang"
+    - "Qingqing Ye"
+    - "Yaxin Xiao"
+  venue: "IEEE IoTJ"
+  year: 2026
+  status: "published"
+  links: {}
+
+- title: "WiFinger: Fingerprinting Noisy IoT Event Traffic Using Packet-level Sequence Matching"
+  authors:
+    - "Ronghua Li"
+    - "Shinan Liu"
+    - "Haibo Hu"
+    - "Qingqing Ye"
+    - "Nick Feamster"
+  venue: "NDSS 2026"
+  tier: "CCF-A"
+  year: 2026
+  status: "published"
+  links:
+    arxiv: "https://arxiv.org/abs/2508.03151"
+
+- title: "Class-feature Watermark: A Resilient Black-box Watermark Against Model Extraction Attacks"
+  authors:
+    - "Yaxing Xiao"
+    - "Qingqing Ye"
+    - "Zi Liang"
+    - "Hu Li"
+    - "Ronghua Li"
+    - "Huadi Zheng"
+    - "Haibo Hu"
+  venue: "AAAI 2026"
+  tier: "CCF-A"
+  year: 2026
+  status: "published"
+  links:
+    arxiv: "https://arxiv.org/abs/2511.07947"
+
+- title: "Alignment-aware Model Extraction Attacks on Large Language Models"
+  authors:
+    - "Zi Liang"
+    - "Qingqing Ye"
+    - "Yanyun Wang"
+    - "Sen Zhang"
+    - "Yaxin Xiao"
+    - "Ronghua Li"
+    - "Jianliang Xu"
+    - "Haibo Hu"
+  venue: "ACL 2025 (Main)"
+  tier: "CCF-A"
+  year: 2025
+  status: "published"
+  links:
+    arxiv: "https://arxiv.org/abs/2409.02718"
+
+- title: "Does Low Rank Adaptation Lead to Lower Robustness against Training-Time Attacks?"
+  authors:
+    - "Zi Liang"
+    - "Haibo Hu"
+    - "Qingqing Ye"
+    - "Yaxin Xiao"
+    - "Ronghua Li"
+  venue: "ICML 2025"
+  tier: "CCF-A"
+  year: 2025
+  status: "published"
+  links:
+    arxiv: "https://arxiv.org/abs/2505.12871"
+
+- title: "RFTrack: Stealthy Location Inference and Tracking Attack on Wi-Fi Devices"
+  authors:
+    - "Ronghua Li"
+    - "Haibo Hu"
+    - "Qingqing Ye"
+  venue: "IEEE TIFS"
+  tier: "CCF-A"
+  year: 2024
+  status: "published"
+  links:
+    paper: "https://ieeexplore.ieee.org/document/10538095"
+
+# --- Preprints / Under Review ---
+
+- title: "BFM Witnessing: Securing Wi-Fi Against Forged Beamforming Feedback Manipulation"
+  authors:
+    - "Zhibiao Guo"
+    - "Ronghua Li"
+    - "Youqian Zhang"
+    - "Qingqing Ye"
+    - "Jiang Zhu"
+    - "Haibo Hu"
+  venue: "Submitted to IEEE TIFS"
+  year: 2026
+  status: "preprint"
+  links: {}
+
+- title: "\"Keep Alert!\" Exploiting Wi-Fi Beamforming Announcement for Traffic Disruption and Power Drain"
+  authors:
+    - "Zhibiao Guo"
+    - "Ronghua Li"
+    - "Youqian Zhang"
+    - "Qingqing Ye"
+    - "Haibo Hu"
+  venue: "Submitted to NDSS"
+  year: 2026
+  status: "preprint"
+  links: {}

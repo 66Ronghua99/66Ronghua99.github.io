@@ -1,0 +1,224 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProfile } from '../../lib/data';
+import { estimateReadingMinutes, formatIsoDate, ui } from '../../lib/i18n';
+
+const profile = getProfile();
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const allTags = Array.from(new Set(posts.flatMap((p) => p.data.tags))).sort();
+---
+
+<BaseLayout
+  titleEn={`${ui.blog.title.en} · ${profile.siteTitle.en}`}
+  titleZh={`${ui.blog.title.zh} · ${profile.siteTitle.zh}`}
+  description={ui.blog.subtitle.en}
+  activeNav="blog"
+>
+  <div class="mx-auto max-w-3xl space-y-8">
+    <!-- Header -->
+    <header class="space-y-2 border-b border-[var(--border)] pb-6">
+      <div class="flex items-baseline justify-between gap-4">
+        <h1 class="text-2xl font-semibold tracking-tight text-[var(--text)]">
+          <span data-lang-en>{ui.blog.title.en}</span>
+          <span data-lang-zh>{ui.blog.title.zh}</span>
+        </h1>
+        <a
+          href="/rss.xml"
+          class="inline-flex items-center gap-1 text-xs text-[var(--text-subtle)] transition-colors hover:text-[var(--accent)]"
+        >
+          <svg
+            class="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 11a9 9 0 0 1 9 9"></path>
+            <path d="M4 4a16 16 0 0 1 16 16"></path>
+            <circle cx="5" cy="19" r="1"></circle>
+          </svg>
+          <span>RSS</span>
+        </a>
+      </div>
+      <p class="text-sm text-[var(--text-muted)]">
+        <span data-lang-en>{ui.blog.subtitle.en}</span>
+        <span data-lang-zh>{ui.blog.subtitle.zh}</span>
+      </p>
+    </header>
+
+    <!-- Search & Tag Filters (only when posts exist) -->
+    {
+      posts.length > 0 && (
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div id="blog-tag-filters" class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button
+              type="button"
+              data-tag-filter="all"
+              class="tag-filter-btn cursor-pointer rounded-md bg-[var(--bg-elevated)] px-2.5 py-1 font-medium text-[var(--text)] transition-colors"
+            >
+              <span data-lang-en>{ui.actions.allFilter.en} ({posts.length})</span>
+              <span data-lang-zh>{ui.actions.allFilter.zh}（{posts.length}）</span>
+            </button>
+            {allTags.map((tag) => (
+              <button
+                type="button"
+                data-tag-filter={tag}
+                class="tag-filter-btn cursor-pointer rounded-md border border-[var(--border)] px-2.5 py-1 text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+              >
+                #{tag}
+              </button>
+            ))}
+          </div>
+
+          <input
+            id="blog-search"
+            type="search"
+            placeholder={ui.actions.searchPlaceholder.en}
+            data-placeholder-en={ui.actions.searchPlaceholder.en}
+            data-placeholder-zh={ui.actions.searchPlaceholder.zh}
+            class="w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs text-[var(--text)] placeholder:text-[var(--text-subtle)] focus:border-[var(--accent)] focus:outline-none sm:w-56"
+          />
+        </div>
+      )
+    }
+
+    <!-- Post List -->
+    {
+      posts.length === 0 ? (
+        <p class="py-12 text-center text-sm text-[var(--text-subtle)]">
+          <span data-lang-en>{ui.actions.noPosts.en}</span>
+          <span data-lang-zh>{ui.actions.noPosts.zh}</span>
+        </p>
+      ) : (
+        <ul id="blog-list" class="divide-y divide-[var(--border)]">
+          {posts.map((post) => {
+            const minutes = estimateReadingMinutes(post.body ?? '');
+            const dateStr = formatIsoDate(post.data.date);
+            return (
+              <li
+                data-post-item
+                data-tags={post.data.tags.join(',')}
+                data-search={`${post.data.title} ${post.data.summary ?? ''} ${post.data.tags.join(' ')}`.toLowerCase()}
+                class="py-5 first:pt-1"
+              >
+                <article class="space-y-2">
+                  <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--text-subtle)]">
+                    <time datetime={dateStr} class="font-[family-name:var(--font-mono)]">
+                      {dateStr}
+                    </time>
+                    <span>·</span>
+                    <span>
+                      <span data-lang-en>
+                        {minutes} {ui.blog.minRead.en}
+                      </span>
+                      <span data-lang-zh>
+                        {minutes} {ui.blog.minRead.zh}
+                      </span>
+                    </span>
+                    <span class="rounded border border-[var(--border)] px-1.5 py-0.2 text-[10px] text-[var(--text-subtle)]">
+                      {post.data.lang === 'zh' ? '中文' : 'EN'}
+                    </span>
+                  </div>
+
+                  <h2 class="text-lg font-semibold leading-snug tracking-tight text-[var(--text)]">
+                    <a
+                      href={`/blog/${post.id}/`}
+                      class="transition-colors hover:text-[var(--accent)]"
+                    >
+                      {post.data.title}
+                    </a>
+                  </h2>
+
+                  {post.data.summary && (
+                    <p class="text-sm leading-relaxed text-[var(--text-muted)]">
+                      {post.data.summary}
+                    </p>
+                  )}
+
+                  {post.data.tags.length > 0 && (
+                    <div class="flex flex-wrap gap-1.5 pt-0.5">
+                      {post.data.tags.map((tag) => (
+                        <span class="rounded bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--text-muted)]">
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+      )
+    }
+
+    <p id="blog-empty-filter" class="hidden py-10 text-center text-sm text-[var(--text-subtle)]">
+      <span data-lang-en>No matching posts found.</span>
+      <span data-lang-zh>没有找到匹配的文章。</span>
+    </p>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var searchInput = document.getElementById('blog-search');
+    var buttons = document.querySelectorAll('.tag-filter-btn');
+    var items = document.querySelectorAll('[data-post-item]');
+    var emptyState = document.getElementById('blog-empty-filter');
+    var activeTag = 'all';
+
+    function syncPlaceholder() {
+      if (!searchInput) return;
+      var lang = document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
+      searchInput.placeholder =
+        lang === 'zh'
+          ? searchInput.dataset.placeholderZh || ''
+          : searchInput.dataset.placeholderEn || '';
+    }
+
+    function applyFilters() {
+      var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      var visible = 0;
+      items.forEach(function (item) {
+        var tags = (item.getAttribute('data-tags') || '').split(',').filter(Boolean);
+        var hay = item.getAttribute('data-search') || '';
+        var tagOk = activeTag === 'all' || tags.indexOf(activeTag) !== -1;
+        var searchOk = !q || hay.indexOf(q) !== -1;
+        var show = tagOk && searchOk;
+        item.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', visible > 0 || items.length === 0);
+      }
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeTag = btn.getAttribute('data-tag-filter') || 'all';
+        buttons.forEach(function (b) {
+          var isAct = b === btn;
+          b.classList.toggle('bg-[var(--bg-elevated)]', isAct);
+          b.classList.toggle('font-medium', isAct);
+          b.classList.toggle('text-[var(--text)]', isAct);
+          b.classList.toggle('text-[var(--text-muted)]', !isAct);
+        });
+        applyFilters();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+      syncPlaceholder();
+      window.addEventListener('site:langchange', syncPlaceholder);
+    }
+  })();
+</script>

@@ -1,5 +1,18 @@
-_site/
-push.sh
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+
+# environment
+.env
+.env.*
+!.env.example
+
+# macOS
 .DS_Store
-vendor/
-.bundle/

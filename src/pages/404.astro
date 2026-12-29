@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProfile } from '../lib/data';
+
+const profile = getProfile();
+---
+
+<BaseLayout
+  titleEn={`404 · ${profile.siteTitle.en}`}
+  titleZh={`页面未找到 · ${profile.siteTitle.zh}`}
+>
+  <div class="mx-auto flex max-w-md flex-col items-center py-20 text-center">
+    <p class="font-[family-name:var(--font-mono)] text-sm text-[var(--text-subtle)]">404</p>
+    <h1 class="mt-2 text-xl font-semibold text-[var(--text)]">
+      <span data-lang-en>Page not found</span>
+      <span data-lang-zh>页面不存在</span>
+    </h1>
+    <p class="mt-2 text-sm text-[var(--text-muted)]">
+      <span data-lang-en>The page you are looking for may have moved or been removed.</span>
+      <span data-lang-zh>你访问的页面可能已移动或被移除。</span>
+    </p>
+    <div class="mt-6 flex gap-3 text-sm">
+      <a
+        href="/"
+        class="rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-1.5 font-medium text-[var(--text)] transition-colors hover:border-[var(--border-strong)]"
+      >
+        <span data-lang-en>Back to Profile</span>
+        <span data-lang-zh>返回学术主页</span>
+      </a>
+      <a
+        href="/blog/"
+        class="rounded-md border border-[var(--border)] px-3.5 py-1.5 text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+      >
+        <span data-lang-en>Visit Blog</span>
+        <span data-lang-zh>前往博客</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

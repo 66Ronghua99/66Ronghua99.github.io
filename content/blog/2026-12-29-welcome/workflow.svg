@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" fill="none">
+  <rect width="760" height="220" rx="12" fill="#F3F1EC"/>
+  <rect x="0.5" y="0.5" width="759" height="219" rx="11.5" stroke="#DDD8CE"/>
+
+  <!-- Step 1 -->
+  <rect x="36" y="54" width="188" height="112" rx="10" fill="#FAF9F6" stroke="#C8C3B8"/>
+  <text x="56" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#3F6270" font-weight="600">01 / CONTENT</text>
+  <text x="56" y="114" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="15" fill="#1F2328" font-weight="600">Write in content/</text>
+  <text x="56" y="138" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#59636E">YAML data + Markdown</text>
+  <text x="56" y="154" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#59636E">&amp; co-located images</text>
+
+  <!-- Arrow 1 -->
+  <path d="M236 110 H276" stroke="#8C96A0" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M270 104 L277 110 L270 116" stroke="#8C96A0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 2 -->
+  <rect x="286" y="54" width="188" height="112" rx="10" fill="#FAF9F6" stroke="#C8C3B8"/>
+  <text x="306" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#3F6270" font-weight="600">02 / GIT PUSH</text>
+  <text x="306" y="114" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="15" fill="#1F2328" font-weight="600">Push to main</text>
+  <text x="306" y="138" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#59636E">GitHub Actions runs</text>
+  <text x="306" y="154" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#59636E">Astro static build</text>
+
+  <!-- Arrow 2 -->
+  <path d="M486 110 H526" stroke="#8C96A0" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M520 104 L527 110 L520 116" stroke="#8C96A0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 3 -->
+  <rect x="536" y="54" width="188" height="112" rx="10" fill="#FAF9F6" stroke="#C8C3B8"/>
+  <text x="556" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#4B5E54" font-weight="600">03 / LIVE SITE</text>
+  <text x="556" y="114" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="15" fill="#1F2328" font-weight="600">GitHub Pages</text>
+  <text x="556" y="138" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#59636E">EN / 中文 · Light / Dark</text>
+  <text x="556" y="154" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#59636E">Fast static HTML</text>
+</svg>

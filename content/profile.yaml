@@ -1,0 +1,71 @@
+# ==============================================================================
+# 个人档案配置 (Personal Profile)
+# 修改这里即可更新左侧名片栏、页面标题和中英文自我介绍。
+# ==============================================================================
+
+siteTitle:
+  en: "Ronghua (Cory) Li"
+  zh: "李镕骅 · Cory"
+
+tagline:
+  en: "Slow is Fast"
+  zh: "慢即是快 · Slow is Fast"
+
+name:
+  en: "Ronghua (Cory) Li"
+  zh: "李镕骅 (Cory)"
+
+# 论文列表中需要自动加粗高亮的作者姓名（精确匹配）
+highlightAuthor: "Ronghua Li"
+
+role:
+  en: "Postdoctoral Researcher"
+  zh: "博士后研究员"
+
+affiliation:
+  en: "NAISS Lab"
+  zh: "NAISS 实验室"
+  url: "https://naisslab.github.io/"
+
+location:
+  en: "Hong Kong SAR, China"
+  zh: "中国香港"
+
+avatar: "/images/cory.jpg"
+
+# 研究兴趣标签（显示在名片栏或简介下方）
+researchInterests:
+  en:
+    - "Network Data Modeling"
+    - "Security & Privacy"
+    - "LLM Data Analysis & Synthesis"
+  zh:
+    - "网络数据建模"
+    - "安全与隐私"
+    - "大模型数据分析与合成"
+
+# 联系与学术链接（留空则自动隐藏）
+links:
+  email: "cory-ronghua.li@connect.polyu.hk"
+  googleScholar: "https://scholar.google.com/citations?user=w_KlCEkAAAAJ&hl=en"
+  github: "https://github.com/66Ronghua99"
+  wechat: "lrh893304167"
+  # orcid: ""
+  # twitter: ""
+  # cvPdf: "/cv.pdf"
+
+# 自我介绍正文（支持标准 Markdown 链接和加粗）
+bio:
+  en: |
+    Hi! I am **Ronghua Li** (李镕骅, or call me **Cory**), currently a postdoctoral researcher at [NAISS Lab](https://naisslab.github.io/). I completed my Ph.D. at [The Hong Kong Polytechnic University](https://www.astaple.com/), advised by [Prof. Haibo Hu](https://haibohu.org/).
+
+    During my Ph.D., I joined the NOISE Lab as a visiting student at the University of Chicago, advised by [Prof. Nick Feamster](https://people.cs.uchicago.edu/~feamster/). Prior to that, I received my M.S. degree from KTH Royal Institute of Technology, Sweden, advised by [Prof. Panos Papadimitratos](https://people.kth.se/~papadim/).
+
+    My research focuses on **network data modeling** and its **security/privacy implications**, as well as **LLM data analysis and synthesis**. I am always open to collaborations in AI, networking, and security—feel free to reach out via email or WeChat (`lrh893304167`).
+
+  zh: |
+    你好！我是**李镕骅**（Ronghua Li，也可以叫我 **Cory**），目前在 [NAISS Lab](https://naisslab.github.io/) 担任博士后研究员。我于[香港理工大学](https://www.astaple.com/)获得博士学位，师从 [胡海波教授](https://haibohu.org/)。
+
+    博士期间，我曾在芝加哥大学 NOISE Lab 访学，合作导师为 [Nick Feamster 教授](https://people.cs.uchicago.edu/~feamster/)；此前我在瑞典皇家理工学院（KTH）获得硕士学位，导师为 [Panos Papadimitratos 教授](https://people.kth.se/~papadim/)。
+
+    我的主要研究方向为**网络数据建模及其安全与隐私问题**、**大语言模型数据分析与合成**。非常欢迎在 AI、网络与系统安全方向展开交流合作，欢迎通过邮件或微信（`lrh893304167`）联系我。

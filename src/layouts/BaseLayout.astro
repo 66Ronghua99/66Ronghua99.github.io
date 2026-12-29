@@ -1,0 +1,282 @@
+---
+import '../styles/global.css';
+import { getProfile } from '../lib/data';
+import { ui } from '../lib/i18n';
+
+interface Props {
+  titleEn?: string;
+  titleZh?: string;
+  description?: string;
+  activeNav?: 'profile' | 'blog';
+}
+
+const profile = getProfile();
+const {
+  titleEn = profile.siteTitle.en,
+  titleZh = profile.siteTitle.zh,
+  description = `${profile.name.en} — ${profile.role.en} at ${profile.affiliation.en}`,
+  activeNav = 'profile',
+} = Astro.props;
+
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en={titleEn} data-title-zh={titleZh}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{titleEn}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${profile.name.en} Blog`} href="/rss.xml" />
+
+    <!-- Prevent theme & language FOUC before paint -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var savedTheme = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+          root.classList.toggle('dark', isDark);
+
+          var params = new URLSearchParams(window.location.search);
+          var urlLang = params.get('lang');
+          var savedLang = localStorage.getItem('lang');
+          var lang = urlLang === 'zh' || urlLang === 'en'
+            ? urlLang
+            : (savedLang === 'zh' || savedLang === 'en' ? savedLang : 'en');
+          root.setAttribute('data-lang', lang);
+          root.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+          var t = lang === 'zh' ? root.dataset.titleZh : root.dataset.titleEn;
+          if (t) document.title = t;
+          if (urlLang === 'zh' || urlLang === 'en') {
+            localStorage.setItem('lang', urlLang);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+
+  <body class="flex min-h-screen flex-col">
+    <!-- Top Header -->
+    <header
+      class="sticky top-0 z-40 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] backdrop-blur-md"
+    >
+      <div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-4 sm:px-8">
+        <a
+          href="/"
+          class="truncate text-sm font-semibold tracking-tight text-[var(--text)] transition-colors hover:text-[var(--accent)] sm:text-[0.95rem]"
+        >
+          <span data-lang-en>{profile.siteTitle.en}</span>
+          <span data-lang-zh>{profile.siteTitle.zh}</span>
+        </a>
+
+        <div class="flex items-center gap-1 sm:gap-2">
+          <nav aria-label="Main navigation" class="flex items-center gap-0.5 sm:gap-1 text-sm">
+            <a
+              href="/"
+              class:list={[
+                'rounded-md px-2.5 py-1.5 transition-colors',
+                activeNav === 'profile'
+                  ? 'font-medium text-[var(--text)] bg-[var(--bg-elevated)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-elevated)]',
+              ]}
+            >
+              <span data-lang-en>{ui.nav.profile.en}</span>
+              <span data-lang-zh>{ui.nav.profile.zh}</span>
+            </a>
+            <a
+              href="/#publications"
+              class="hidden sm:inline-block rounded-md px-2.5 py-1.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
+            >
+              <span data-lang-en>{ui.nav.publications.en}</span>
+              <span data-lang-zh>{ui.nav.publications.zh}</span>
+            </a>
+            <a
+              href="/blog/"
+              class:list={[
+                'rounded-md px-2.5 py-1.5 transition-colors',
+                activeNav === 'blog'
+                  ? 'font-medium text-[var(--text)] bg-[var(--bg-elevated)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-elevated)]',
+              ]}
+            >
+              <span data-lang-en>{ui.nav.blog.en}</span>
+              <span data-lang-zh>{ui.nav.blog.zh}</span>
+            </a>
+          </nav>
+
+          <span class="mx-1 h-4 w-px bg-[var(--border)]" aria-hidden="true"></span>
+
+          <!-- Language Switcher -->
+          <button
+            id="lang-toggle"
+            type="button"
+            aria-label="Toggle language"
+            class="cursor-pointer rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+          >
+            <span data-lang-en>中文</span>
+            <span data-lang-zh>EN</span>
+          </button>
+
+          <!-- Theme Switcher -->
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+          >
+            <!-- Sun (shown in dark mode) -->
+            <svg
+              class="hidden h-3.5 w-3.5 dark:block"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <!-- Moon (shown in light mode) -->
+            <svg
+              class="block h-3.5 w-3.5 dark:hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="mx-auto w-full max-w-5xl flex-1 px-5 py-8 sm:px-8 sm:py-11">
+      <slot />
+    </main>
+
+    <!-- Quiet Footer -->
+    <footer class="border-t border-[var(--border)]">
+      <div
+        class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-2 px-5 py-6 text-xs text-[var(--text-subtle)] sm:flex-row sm:items-center sm:px-8"
+      >
+        <p>
+          © {year}
+          <span data-lang-en>{profile.name.en}</span>
+          <span data-lang-zh>{profile.name.zh}</span>
+          <span class="mx-1.5">·</span>
+          <span data-lang-en>{profile.tagline.en}</span>
+          <span data-lang-zh>{profile.tagline.zh}</span>
+        </p>
+        <div class="flex items-center gap-4">
+          <a href="/rss.xml" class="transition-colors hover:text-[var(--text)]">RSS</a>
+          {
+            profile.links.googleScholar && (
+              <a
+                href={profile.links.googleScholar}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="transition-colors hover:text-[var(--text)]"
+              >
+                Google Scholar
+              </a>
+            )
+          }
+          {
+            profile.links.github && (
+              <a
+                href={profile.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="transition-colors hover:text-[var(--text)]"
+              >
+                GitHub
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </footer>
+
+    <!-- Image Lightbox (used by Blog pages) -->
+    <div id="img-lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+      <img alt="" />
+    </div>
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var themeBtn = document.getElementById('theme-toggle');
+        var langBtn = document.getElementById('lang-toggle');
+
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var nextDark = !root.classList.contains('dark');
+            root.classList.toggle('dark', nextDark);
+            try {
+              localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+            } catch (e) {}
+          });
+        }
+
+        if (langBtn) {
+          langBtn.addEventListener('click', function () {
+            var current = root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
+            var next = current === 'zh' ? 'en' : 'zh';
+            root.setAttribute('data-lang', next);
+            root.setAttribute('lang', next === 'zh' ? 'zh-CN' : 'en');
+            var nextTitle = next === 'zh' ? root.dataset.titleZh : root.dataset.titleEn;
+            if (nextTitle) document.title = nextTitle;
+            try {
+              localStorage.setItem('lang', next);
+            } catch (e) {}
+            window.dispatchEvent(new CustomEvent('site:langchange', { detail: { lang: next } }));
+          });
+        }
+
+        // Lightbox for blog images
+        var lightbox = document.getElementById('img-lightbox');
+        var lightboxImg = lightbox ? lightbox.querySelector('img') : null;
+        if (lightbox && lightboxImg) {
+          document.querySelectorAll('.prose-article img').forEach(function (img) {
+            img.addEventListener('click', function () {
+              lightboxImg.src = img.currentSrc || img.src;
+              lightboxImg.alt = img.alt || '';
+              lightbox.classList.add('open');
+            });
+          });
+          lightbox.addEventListener('click', function () {
+            lightbox.classList.remove('open');
+            lightboxImg.removeAttribute('src');
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+              lightbox.classList.remove('open');
+              lightboxImg.removeAttribute('src');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

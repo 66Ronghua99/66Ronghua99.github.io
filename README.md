@@ -1,72 +1,67 @@
+# Ronghua (Cory) Li — Academic Profile & Blog
 
-<h1 align="center">
-AcadHomepage
-</h1>
+极简低饱和度双语个人学术主页与博客（基于 Astro 静态生成），支持 **Light / Dark 主题**、**EN / 中文瞬时切换**，所有日常内容集中管理在 `content/` 目录。
 
-<div align="center">
+---
 
-[![](https://img.shields.io/github/stars/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/forks/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/issues/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/license/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io/blob/main/LICENSE)  | [中文文档](./docs/README-zh.md) 
-</div>
+## 日常更新速查（只改 `content/` 目录）
 
-<p align="center">A Modern and Responsive Academic Personal Homepage</p>
+| 你想更新什么 | 编辑位置 | 操作方式 |
+| :--- | :--- | :--- |
+| 个人简介、头衔、研究方向、社交链接 | `content/profile.yaml` | 直接修改对应 `en` / `zh` 字段 |
+| 新动态（论文录用、答辩、获奖等） | `content/news.yaml` | 在文件最顶部粘贴一个 `- date / en / zh` 条目 |
+| 新论文或预印本 | `content/publications.yaml` | 粘贴一个论文块，`status` 填 `published` 或 `preprint` |
+| 教育背景、实习/访问经历、审稿、荣誉 | `content/cv.yaml` | 对应区块中增删条目 |
+| 更换头像 | `public/images/cory.jpg` | 直接替换同名图片，或在 `profile.yaml` 修改路径 |
+| 写新博客与插图 | `content/blog/<日期-slug>/index.md` | 运行 `npm run new:post "标题"` 自动生成目录；图片放同目录并用 `./xxx.png` 引用 |
 
-<p align="center">
-    <br>
-    <img src="docs/screenshot.png" width="100%"/>
-    <br>
-</p>
+---
 
-Some examples:
-- [Demo Page](https://rayeren.github.io/acad-homepage.github.io/)
-- [Personal Homepage of the author](https://rayeren.github.io/)
+## 本地预览与常用命令
 
-## Key Features
-- **Automatically update google scholar citations**: using the google scholar crawler and github action, this REPO can update the author citations and publication citations automatically.
-- **Support Google analytics**: you can trace the traffics of your homepage by easy configuration.
-- **Responsive**: this homepage automatically adjust for different screen sizes and viewports.
-- **Beautiful and Simple Design**: this homepage is beautiful and simple, which is very suitable for academic personal homepage.
-- **SEO**: search Engine Optimization (SEO) helps search engines find the information you publish on your homepage easily, then rank it against similar websites.
+```bash
+# 安装依赖（首次使用）
+npm install
 
-## Quick Start
+# 启动本地预览（支持热更新，默认 http://localhost:4321）
+npm run dev
 
-1. Fork this REPO and rename to `USERNAME.github.io`, where `USERNAME` is your github USERNAME.
-1. Configure the google scholar citation crawler:
-    1. Find your google scholar ID in the url of your google scholar page (e.g., https://scholar.google.com/citations?user=SCHOLAR_ID), where `SCHOLAR_ID` is your google scholar ID.
-    1. Set GOOGLE_SCHOLAR_ID variable to your google scholar ID in `Settings -> Secrets -> Actions -> New repository secret` of the REPO website with `name=GOOGLE_SCHOLAR_ID` and `value=SCHOLAR_ID`.
-    1. Click the `Action` of the REPO website and enable the workflows by clicking *"I understand my workflows, go ahead and enable them"*. This github action will generate google scholar citation stats data `gs_data.json` in `google-scholar-stats` branch of your REPO. When you update your main branch, this action will be triggered. This action will also be trigger 08:00 UTC everyday.
-1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
-1. Modify the configuration of your homepage `_config.yml`:
-    1. `title`: the title of your homepage
-    1. `description`: the description of your homepage
-    1. `repository`: USER_NAME/REPO_NAME  
-    1. `google_analytics_id` (optional): google analytics ID
-    1. SEO Related keys (optional): get these keys from search engine consoles (e.g. Google, Bing and Baidu) and paste here.
-    1. `author`: the author information of this homepage, including some other websites, emails, city and univeristy.
-    1. More configuration details are described in the comments.
-1. Add your homepage content in `_pages/about.md`.
-    1. You can use html+markdown syntax just same as jekyll.
-    1. You can use a `<span>` tag with class `show_paper_citations` and attribute `data` to display the citations of your paper. Set the data to the google scholar paper ID. For
-        ```html
-        <span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span>
-        ``` 
-        > Q: How to get the google scholar paper ID?   
-        > A: Enter your google scholar homepage and click the paper name. Then you can see the paper ID from `citation_for_view=XXXX`, where `XXXX` is the required paper ID.
-1. Your page will be published at `https://USERNAME.github.io`.
+# 一键新建一篇博客模板
+npm run new:post "我的新文章标题"
+# 或指定英文与自定义 URL slug
+npm run new:post "My New Post" -- --lang en --slug my-new-post
 
-## Debug Locally
+# 类型检查 + 静态构建（输出到 dist/）
+npm run build
+```
 
-1. Clone your REPO to local using `git clone`.
-1. Install Jekyll building environment, including `Ruby`, `RubyGems`, `GCC` and `Make` following [the installation guide](https://jekyllrb.com/docs/installation/#requirements).
-1. Run `bash run_server.sh` to start Jekyll livereload server.
-1. Open http://127.0.0.1:4000 in your browser.
-1. If you change the source code of the website, the livereload server will automatically refresh.
-1. When you finish the modification of your homepage, `commit` your changings and `push` to your remote REPO using `git` command.
+---
 
-# Acknowledges
+## 写博客小贴士
 
-- AcadHomepage incorporates Font Awesome, which is distributed under the terms of the SIL OFL 1.1 and MIT License.
-- AcadHomepage is influenced by the github repo [mmistakes/minimal-mistakes](https://github.com/mmistakes/minimal-mistakes), which is distributed under the MIT License.
-- AcadHomepage is influenced by the github repo [academicpages/academicpages.github.io](https://github.com/academicpages/academicpages.github.io), which is distributed under the MIT License.
+每篇博客位于 `content/blog/<日期-slug>/index.md`，顶部 frontmatter 示例：
+
+```yaml
+---
+title: "文章标题"
+date: 2026-12-30
+lang: zh           # zh 或 en（单语文章在另一种语言界面下也会保留展示）
+tags: ["AI", "Systems"]
+summary: "显示在博客列表页的一句话摘要。"
+draft: false       # 设为 true 时不会发布到线上
+---
+```
+
+- **插入图片**：把图片放进同一篇文章的文件夹里，直接写 `![图注](./fig1.png)`，点击图片自动放大预览。
+- **数学公式**：支持行内 `$E=mc^2$` 和块级 `$$...$$`（KaTeX 渲染）。
+- **代码块**：自动随 Light / Dark 主题切换语法高亮，并自带一键复制按钮。
+- **自动目录**：正文包含 2 个以上 `##` / `###` 标题时，桌面端右侧自动出现文章目录。
+
+---
+
+## 发布到 GitHub Pages（`66Ronghua99.github.io`）
+
+本项目已内置 `.github/workflows/deploy.yml`：
+
+1. 在目标仓库的 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+2. 每次将更新推送到 `main` 分支，GitHub Actions 会自动执行 `npm run build` 并部署 `dist/`。

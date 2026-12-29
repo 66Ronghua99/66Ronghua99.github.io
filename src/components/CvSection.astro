@@ -1,0 +1,125 @@
+---
+import type { CvData } from '../lib/data';
+import { ui } from '../lib/i18n';
+
+interface Props {
+  cv: CvData;
+}
+
+const { cv } = Astro.props;
+---
+
+<!-- Education -->
+<section id="education" class="space-y-4">
+  <h2 class="border-b border-[var(--border)] pb-2 text-base font-semibold tracking-tight text-[var(--text)]">
+    <span data-lang-en>{ui.sections.education.en}</span>
+    <span data-lang-zh>{ui.sections.education.zh}</span>
+  </h2>
+  <ul class="space-y-3 text-sm">
+    {
+      cv.education.map((edu) => (
+        <li class="flex flex-col gap-0.5 sm:flex-row sm:gap-4">
+          <span class="shrink-0 font-[family-name:var(--font-mono)] text-xs leading-6 text-[var(--text-subtle)] sm:w-32">
+            {edu.period}
+          </span>
+          <div>
+            <p class="font-medium text-[var(--text)]">
+              <span data-lang-en>{edu.institution.en}</span>
+              <span data-lang-zh>{edu.institution.zh}</span>
+            </p>
+            <p class="text-[0.85rem] text-[var(--text-muted)]">
+              <span data-lang-en>{edu.detail.en}</span>
+              <span data-lang-zh>{edu.detail.zh}</span>
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<!-- Experience -->
+<section id="experience" class="space-y-4">
+  <h2 class="border-b border-[var(--border)] pb-2 text-base font-semibold tracking-tight text-[var(--text)]">
+    <span data-lang-en>{ui.sections.experience.en}</span>
+    <span data-lang-zh>{ui.sections.experience.zh}</span>
+  </h2>
+  <ul class="space-y-3 text-sm">
+    {
+      cv.experience.map((exp) => (
+        <li class="flex flex-col gap-0.5 sm:flex-row sm:gap-4">
+          <span class="shrink-0 font-[family-name:var(--font-mono)] text-xs leading-6 text-[var(--text-subtle)] sm:w-32">
+            {exp.period}
+          </span>
+          <div>
+            <p class="font-medium text-[var(--text)]">
+              <span data-lang-en>
+                {exp.role.en}, {exp.organization.en}
+              </span>
+              <span data-lang-zh>
+                {exp.role.zh} · {exp.organization.zh}
+              </span>
+            </p>
+            <p class="text-[0.85rem] text-[var(--text-muted)]">
+              <span data-lang-en>{exp.location.en}</span>
+              <span data-lang-zh>{exp.location.zh}</span>
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<!-- Academic Services -->
+<section id="services" class="space-y-4">
+  <h2 class="border-b border-[var(--border)] pb-2 text-base font-semibold tracking-tight text-[var(--text)]">
+    <span data-lang-en>{ui.sections.services.en}</span>
+    <span data-lang-zh>{ui.sections.services.zh}</span>
+  </h2>
+  <div class="grid gap-4 text-sm sm:grid-cols-2">
+    <div class="space-y-1.5">
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-subtle)]">
+        <span data-lang-en>{ui.sections.conferenceReviewer.en}</span>
+        <span data-lang-zh>{ui.sections.conferenceReviewer.zh}</span>
+      </h3>
+      <ul class="space-y-1 text-[0.88rem] text-[var(--text-muted)]">
+        {cv.services.conferenceReviewer.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div class="space-y-1.5">
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-subtle)]">
+        <span data-lang-en>{ui.sections.journalReviewer.en}</span>
+        <span data-lang-zh>{ui.sections.journalReviewer.zh}</span>
+      </h3>
+      <ul class="space-y-1 text-[0.88rem] text-[var(--text-muted)]">
+        {cv.services.journalReviewer.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Honors & Awards -->
+{
+  cv.honors.length > 0 && (
+    <section id="honors" class="space-y-4">
+      <h2 class="border-b border-[var(--border)] pb-2 text-base font-semibold tracking-tight text-[var(--text)]">
+        <span data-lang-en>{ui.sections.honors.en}</span>
+        <span data-lang-zh>{ui.sections.honors.zh}</span>
+      </h2>
+      <ul class="space-y-2 text-sm">
+        {cv.honors.map((honor) => (
+          <li class="flex flex-col gap-0.5 sm:flex-row sm:gap-4">
+            <span class="shrink-0 font-[family-name:var(--font-mono)] text-xs leading-6 text-[var(--text-subtle)] sm:w-24">
+              {honor.date}
+            </span>
+            <p class="text-[var(--text)]">
+              <span data-lang-en>{honor.en}</span>
+              <span data-lang-zh>{honor.zh}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

@@ -1,0 +1,257 @@
+---
+import type { Publication } from '../lib/data';
+import { ui } from '../lib/i18n';
+
+interface Props {
+  publications: Publication[];
+  highlightAuthor: string;
+}
+
+const { publications, highlightAuthor } = Astro.props;
+
+const published = publications.filter((p) => p.status === 'published');
+const preprints = publications.filter((p) => p.status === 'preprint');
+
+function isFirstAuthor(pub: Publication): boolean {
+  return pub.authors[0]?.trim().toLowerCase() === highlightAuthor.trim().toLowerCase();
+}
+
+function primaryLink(pub: Publication): string | undefined {
+  return pub.links.paper || pub.links.arxiv || pub.links.pdf || pub.links.project;
+}
+
+const linkLabels: Record<string, string> = {
+  arxiv: 'arXiv',
+  paper: 'Paper',
+  pdf: 'PDF',
+  code: 'Code',
+  project: 'Project',
+  slides: 'Slides',
+};
+---
+
+<section id="publications" class="space-y-5">
+  <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--border)] pb-2">
+    <h2 class="text-base font-semibold tracking-tight text-[var(--text)]">
+      <span data-lang-en>{ui.sections.publications.en}</span>
+      <span data-lang-zh>{ui.sections.publications.zh}</span>
+    </h2>
+
+    <!-- Quiet filter tabs -->
+    <div id="pub-filters" class="flex flex-wrap items-center gap-1 text-xs" role="tablist">
+      <button
+        type="button"
+        data-pub-filter="all"
+        class="pub-filter-btn cursor-pointer rounded-md bg-[var(--bg-elevated)] px-2 py-1 font-medium text-[var(--text)] transition-colors"
+      >
+        <span data-lang-en>{ui.actions.allFilter.en} ({publications.length})</span>
+        <span data-lang-zh>{ui.actions.allFilter.zh}（{publications.length}）</span>
+      </button>
+      <button
+        type="button"
+        data-pub-filter="published"
+        class="pub-filter-btn cursor-pointer rounded-md px-2 py-1 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
+      >
+        <span data-lang-en>{ui.actions.publishedFilter.en} ({published.length})</span>
+        <span data-lang-zh>{ui.actions.publishedFilter.zh}（{published.length}）</span>
+      </button>
+      {
+        preprints.length > 0 && (
+          <button
+            type="button"
+            data-pub-filter="preprint"
+            class="pub-filter-btn cursor-pointer rounded-md px-2 py-1 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
+          >
+            <span data-lang-en>{ui.actions.preprintFilter.en} ({preprints.length})</span>
+            <span data-lang-zh>{ui.actions.preprintFilter.zh}（{preprints.length}）</span>
+          </button>
+        )
+      }
+      <button
+        type="button"
+        data-pub-filter="first"
+        class="pub-filter-btn cursor-pointer rounded-md px-2 py-1 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]"
+      >
+        <span data-lang-en>{ui.actions.firstAuthorFilter.en}</span>
+        <span data-lang-zh>{ui.actions.firstAuthorFilter.zh}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Published / Accepted -->
+  <div data-pub-group="published" class="space-y-4">
+    <ol class="space-y-4">
+      {
+        published.map((pub) => {
+          const href = primaryLink(pub);
+          const first = isFirstAuthor(pub);
+          const entries = Object.entries(pub.links).filter(([, v]) => Boolean(v));
+          return (
+            <li
+              data-pub-item
+              data-status="published"
+              data-first={first ? 'true' : 'false'}
+              class="group rounded-lg border border-transparent py-1 transition-colors"
+            >
+              <div class="text-[0.94rem] font-medium leading-snug text-[var(--text)]">
+                {href ? (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="transition-colors hover:text-[var(--accent)]"
+                  >
+                    {pub.title}
+                  </a>
+                ) : (
+                  pub.title
+                )}
+              </div>
+
+              <p class="mt-1 text-[0.835rem] leading-relaxed text-[var(--text-muted)]">
+                {pub.authors.map((author, i) => {
+                  const isMe = author.trim().toLowerCase() === highlightAuthor.trim().toLowerCase();
+                  const sep = i < pub.authors.length - 1 ? ', ' : '';
+                  return isMe ? (
+                    <Fragment><strong class="font-semibold text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-2">{author}</strong>{sep}</Fragment>
+                  ) : (
+                    <Fragment>{author}{sep}</Fragment>
+                  );
+                })}
+              </p>
+
+              <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="rounded bg-[var(--accent-soft)] px-2 py-0.5 font-[family-name:var(--font-mono)] text-[11px] font-medium text-[var(--accent)]">
+                  {pub.venue}
+                </span>
+                {pub.tier && (
+                  <span class="rounded bg-[var(--sage-soft)] px-1.5 py-0.5 font-[family-name:var(--font-mono)] text-[11px] text-[var(--sage)]">
+                    {pub.tier}
+                  </span>
+                )}
+                {entries.map(([key, url]) => (
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rounded border border-[var(--border)] px-2 py-0.5 text-[11px] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+                  >
+                    {linkLabels[key] ?? key}
+                  </a>
+                ))}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+
+  <!-- Preprints & Under Review -->
+  {
+    preprints.length > 0 && (
+      <div data-pub-group="preprint" class="space-y-3 pt-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-subtle)]">
+          <span data-lang-en>{ui.sections.preprints.en}</span>
+          <span data-lang-zh>{ui.sections.preprints.zh}</span>
+        </h3>
+        <ol class="space-y-4">
+          {preprints.map((pub) => {
+            const href = primaryLink(pub);
+            const first = isFirstAuthor(pub);
+            const entries = Object.entries(pub.links).filter(([, v]) => Boolean(v));
+            return (
+              <li
+                data-pub-item
+                data-status="preprint"
+                data-first={first ? 'true' : 'false'}
+                class="py-0.5"
+              >
+                <div class="text-[0.94rem] font-medium leading-snug text-[var(--text)]">
+                  {href ? (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="transition-colors hover:text-[var(--accent)]"
+                    >
+                      {pub.title}
+                    </a>
+                  ) : (
+                    pub.title
+                  )}
+                </div>
+                <p class="mt-1 text-[0.835rem] leading-relaxed text-[var(--text-muted)]">
+                  {pub.authors.map((author, i) => {
+                    const isMe =
+                      author.trim().toLowerCase() === highlightAuthor.trim().toLowerCase();
+                    const sep = i < pub.authors.length - 1 ? ', ' : '';
+                    return isMe ? (
+                      <Fragment><strong class="font-semibold text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-2">{author}</strong>{sep}</Fragment>
+                    ) : (
+                      <Fragment>{author}{sep}</Fragment>
+                    );
+                  })}
+                </p>
+                <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-0.5 font-[family-name:var(--font-mono)] text-[11px] text-[var(--text-muted)]">
+                    {pub.venue}
+                  </span>
+                  {entries.map(([key, url]) => (
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="rounded border border-[var(--border)] px-2 py-0.5 text-[11px] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+                    >
+                      {linkLabels[key] ?? key}
+                    </a>
+                  ))}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    )
+  }
+</section>
+
+<script is:inline>
+  (function () {
+    var filterBar = document.getElementById('pub-filters');
+    if (!filterBar) return;
+    var buttons = filterBar.querySelectorAll('.pub-filter-btn');
+    var items = document.querySelectorAll('[data-pub-item]');
+    var groups = document.querySelectorAll('[data-pub-group]');
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-pub-filter') || 'all';
+        buttons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('bg-[var(--bg-elevated)]', active);
+          b.classList.toggle('font-medium', active);
+          b.classList.toggle('text-[var(--text)]', active);
+          b.classList.toggle('text-[var(--text-muted)]', !active);
+        });
+
+        items.forEach(function (item) {
+          var status = item.getAttribute('data-status');
+          var isFirst = item.getAttribute('data-first') === 'true';
+          var show =
+            mode === 'all' ||
+            (mode === 'published' && status === 'published') ||
+            (mode === 'preprint' && status === 'preprint') ||
+            (mode === 'first' && isFirst);
+          item.classList.toggle('hidden', !show);
+        });
+
+        groups.forEach(function (group) {
+          var visibleChildren = group.querySelectorAll('[data-pub-item]:not(.hidden)').length;
+          group.classList.toggle('hidden', visibleChildren === 0);
+        });
+      });
+    });
+  })();
+</script>

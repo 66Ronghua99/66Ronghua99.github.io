@@ -1,0 +1,87 @@
+---
+import type { NewsItem } from '../lib/data';
+import { ui } from '../lib/i18n';
+import { renderInlineMarkdown } from '../lib/markdown';
+
+interface Props {
+  items: NewsItem[];
+  initialVisible?: number;
+}
+
+const { items, initialVisible = 5 } = Astro.props;
+const hasOverflow = items.length > initialVisible;
+---
+
+<section id="news" class="space-y-4">
+  <div class="flex items-baseline justify-between border-b border-[var(--border)] pb-2">
+    <h2 class="text-base font-semibold tracking-tight text-[var(--text)]">
+      <span data-lang-en>{ui.sections.news.en}</span>
+      <span data-lang-zh>{ui.sections.news.zh}</span>
+    </h2>
+    {
+      hasOverflow && (
+        <button
+          type="button"
+          id="news-toggle-btn"
+          aria-expanded="false"
+          class="cursor-pointer text-xs text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]"
+        >
+          <span data-news-label="more">
+            <span data-lang-en>{ui.actions.showAllNews.en} ({items.length})</span>
+            <span data-lang-zh>{ui.actions.showAllNews.zh}（{items.length}）</span>
+          </span>
+          <span data-news-label="less" class="hidden">
+            <span data-lang-en>{ui.actions.showLessNews.en}</span>
+            <span data-lang-zh>{ui.actions.showLessNews.zh}</span>
+          </span>
+        </button>
+      )
+    }
+  </div>
+
+  <ul class="space-y-2.5 text-sm leading-relaxed">
+    {
+      items.map((item, idx) => (
+        <li
+          data-news-extra={idx >= initialVisible ? 'true' : undefined}
+          class:list={[
+            'flex flex-col gap-0.5 sm:flex-row sm:gap-4',
+            idx >= initialVisible && 'hidden',
+          ]}
+        >
+          <time
+            datetime={item.date}
+            class="shrink-0 font-[family-name:var(--font-mono)] text-xs leading-6 text-[var(--text-subtle)] sm:w-24"
+          >
+            {item.date}
+          </time>
+          <p class="rich-inline text-[var(--text)]">
+            <span data-lang-en set:html={renderInlineMarkdown(item.en)} />
+            <span data-lang-zh set:html={renderInlineMarkdown(item.zh)} />
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('news-toggle-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var next = !expanded;
+      btn.setAttribute('aria-expanded', String(next));
+      document.querySelectorAll('[data-news-extra="true"]').forEach(function (el) {
+        el.classList.toggle('hidden', !next);
+      });
+      var more = btn.querySelector('[data-news-label="more"]');
+      var less = btn.querySelector('[data-news-label="less"]');
+      if (more && less) {
+        more.classList.toggle('hidden', next);
+        less.classList.toggle('hidden', !next);
+      }
+    });
+  })();
+</script>

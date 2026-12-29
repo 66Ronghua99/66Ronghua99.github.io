@@ -1,0 +1,240 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProfile } from '../../lib/data';
+import { estimateReadingMinutes, formatIsoDate, ui } from '../../lib/i18n';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+  );
+
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      prevPost: index < posts.length - 1 ? posts[index + 1] : null,
+      nextPost: index > 0 ? posts[index - 1] : null,
+    },
+  }));
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const profile = getProfile();
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const minutes = estimateReadingMinutes(post.body ?? '');
+const dateStr = formatIsoDate(post.data.date);
+const updatedStr = post.data.updated ? formatIsoDate(post.data.updated) : null;
+---
+
+<BaseLayout
+  titleEn={`${post.data.title} · ${profile.siteTitle.en}`}
+  titleZh={`${post.data.title} · ${profile.siteTitle.zh}`}
+  description={post.data.summary ?? post.data.title}
+  activeNav="blog"
+>
+  <div class="mx-auto max-w-5xl">
+    <!-- Back link -->
+    <div class="mb-6">
+      <a
+        href="/blog/"
+        class="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+      >
+        <span>←</span>
+        <span data-lang-en>{ui.actions.backToBlog.en}</span>
+        <span data-lang-zh>{ui.actions.backToBlog.zh}</span>
+      </a>
+    </div>
+
+    <div class="flex flex-col gap-10 xl:flex-row xl:items-start xl:gap-12">
+      <!-- Article Column -->
+      <article class="min-w-0 max-w-3xl flex-1">
+        <header class="space-y-3 border-b border-[var(--border)] pb-6">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--text-subtle)]">
+            <time datetime={dateStr} class="font-[family-name:var(--font-mono)]">
+              {dateStr}
+            </time>
+            {
+              updatedStr && (
+                <>
+                  <span>·</span>
+                  <span>
+                    <span data-lang-en>
+                      {ui.blog.updatedOn.en} {updatedStr}
+                    </span>
+                    <span data-lang-zh>
+                      {ui.blog.updatedOn.zh} {updatedStr}
+                    </span>
+                  </span>
+                </>
+              )
+            }
+            <span>·</span>
+            <span>
+              <span data-lang-en>
+                {minutes} {ui.blog.minRead.en}
+              </span>
+              <span data-lang-zh>
+                {minutes} {ui.blog.minRead.zh}
+              </span>
+            </span>
+            <span class="rounded border border-[var(--border)] px-1.5 py-0.2 text-[10px]">
+              {post.data.lang === 'zh' ? '中文' : 'EN'}
+            </span>
+          </div>
+
+          <h1 class="text-2xl font-semibold leading-tight tracking-tight text-[var(--text)] sm:text-[1.75rem]">
+            {post.data.title}
+          </h1>
+
+          {
+            post.data.summary && (
+              <p class="text-[0.95rem] leading-relaxed text-[var(--text-muted)]">
+                {post.data.summary}
+              </p>
+            )
+          }
+
+          {
+            post.data.tags.length > 0 && (
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                {post.data.tags.map((tag) => (
+                  <span class="rounded bg-[var(--bg-elevated)] px-2 py-0.5 text-xs text-[var(--text-muted)]">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )
+          }
+
+          {
+            post.data.translationSlug && (
+              <div class="pt-1">
+                <a
+                  href={`/blog/${post.data.translationSlug}/`}
+                  class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs text-[var(--accent)] transition-colors hover:border-[var(--border-strong)]"
+                >
+                  {post.data.lang === 'zh'
+                    ? ui.actions.switchTranslation.en
+                    : ui.actions.switchTranslation.zh}{' '}
+                  →
+                </a>
+              </div>
+            )
+          }
+        </header>
+
+        <!-- Cover Image (optional) -->
+        {
+          post.data.cover && (
+            <figure class="my-6">
+              <img
+                src={post.data.cover.src}
+                alt={post.data.title}
+                class="w-full rounded-lg border border-[var(--border)] object-cover"
+              />
+            </figure>
+          )
+        }
+
+        <!-- Rendered Markdown Content -->
+        <div class="prose-article mt-7">
+          <Content />
+        </div>
+
+        <!-- Prev / Next Navigation -->
+        {
+          (prevPost || nextPost) && (
+            <nav
+              aria-label="Post navigation"
+              class="mt-12 grid gap-4 border-t border-[var(--border)] pt-6 sm:grid-cols-2"
+            >
+              <div>
+                {prevPost && (
+                  <a
+                    href={`/blog/${prevPost.id}/`}
+                    class="group block rounded-lg border border-[var(--border)] p-3.5 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)]"
+                  >
+                    <span class="text-[11px] text-[var(--text-subtle)]">
+                      <span data-lang-en>← {ui.blog.prevPost.en}</span>
+                      <span data-lang-zh>← {ui.blog.prevPost.zh}</span>
+                    </span>
+                    <p class="mt-1 text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)]">
+                      {prevPost.data.title}
+                    </p>
+                  </a>
+                )}
+              </div>
+              <div class="sm:text-right">
+                {nextPost && (
+                  <a
+                    href={`/blog/${nextPost.id}/`}
+                    class="group block rounded-lg border border-[var(--border)] p-3.5 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)]"
+                  >
+                    <span class="text-[11px] text-[var(--text-subtle)]">
+                      <span data-lang-en>{ui.blog.nextPost.en} →</span>
+                      <span data-lang-zh>{ui.blog.nextPost.zh} →</span>
+                    </span>
+                    <p class="mt-1 text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)]">
+                      {nextPost.data.title}
+                    </p>
+                  </a>
+                )}
+              </div>
+            </nav>
+          )
+        }
+      </article>
+
+      <!-- Sticky Desktop TOC -->
+      {
+        tocHeadings.length >= 2 && (
+          <aside class="hidden w-52 shrink-0 xl:sticky xl:top-24 xl:block">
+            <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-subtle)]">
+              <span data-lang-en>{ui.actions.onThisPage.en}</span>
+              <span data-lang-zh>{ui.actions.onThisPage.zh}</span>
+            </h2>
+            <ul class="mt-3 space-y-1.5 border-l border-[var(--border)] text-xs">
+              {tocHeadings.map((heading) => (
+                <li class={heading.depth === 3 ? 'pl-5' : 'pl-3'}>
+                  <a
+                    href={`#${heading.slug}`}
+                    class="block py-0.5 leading-snug text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+                  >
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    // Add copy button to every code block
+    document.querySelectorAll('.prose-article pre').forEach(function (pre) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy-btn';
+      btn.textContent = document.documentElement.getAttribute('data-lang') === 'zh' ? '复制' : 'Copy';
+      btn.addEventListener('click', function () {
+        var code = pre.querySelector('code');
+        var text = code ? code.innerText : pre.innerText;
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(text).then(function () {
+          var isZh = document.documentElement.getAttribute('data-lang') === 'zh';
+          btn.textContent = isZh ? '已复制' : 'Copied';
+          setTimeout(function () {
+            btn.textContent = isZh ? '复制' : 'Copy';
+          }, 1500);
+        });
+      });
+      pre.appendChild(btn);
+    });
+  })();
+</script>

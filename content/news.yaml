@@ -1,0 +1,29 @@
+# ==============================================================================
+# 最新动态 (News)
+# 新增动态时，直接把新条目粘贴到文件最顶部即可（按日期倒序）。
+# 支持在文本中使用 Markdown 链接，例如 [NDSS 2027](https://...)
+# ==============================================================================
+
+- date: "2026-05-10"
+  en: "Our **Mobius-Injection** paper was accepted to **NDSS 2027**! Thanks to Zi for involving me in the project."
+  zh: "我们的 **Mobius-Injection** 论文被 **NDSS 2027** 录用！感谢 Zi 邀请参与本项目。"
+
+- date: "2026-05-10"
+  en: "Our **MAppPrint** paper was accepted to **NDSS 2027**! Huge congrats to Tao."
+  zh: "我们的 **MAppPrint** 论文被 **NDSS 2027** 录用！热烈祝贺 Tao。"
+
+- date: "2026-05-10"
+  en: "Our **PaCR** paper on smart home conflict resolution was accepted to **IEEE IoTJ**!"
+  zh: "我们的智能家居冲突消解论文 **PaCR** 被 **IEEE IoTJ** 录用！"
+
+- date: "2026-05-08"
+  en: "Successfully defended my Ph.D. dissertation!"
+  zh: "顺利通过博士学位论文答辩！"
+
+- date: "2025-12-06"
+  en: "Launched my personal academic homepage."
+  zh: "个人学术主页正式上线。"
+
+- date: "2025-12-03"
+  en: "Our **WiFinger** paper was accepted to **NDSS 2026**!"
+  zh: "我们的 **WiFinger** 论文被 **NDSS 2026** 录用！"

@@ -1,0 +1,78 @@
+# ==============================================================================
+# 学术履历 (Education, Experience, Services, Honors)
+# 所有条目均支持 en / zh 双语配置。
+# ==============================================================================
+
+education:
+  - period: "2022.09 – 2026.08"
+    institution:
+      en: "The Hong Kong Polytechnic University"
+      zh: "香港理工大学"
+    detail:
+      en: "Ph.D. in Electronic and Information Engineering (EIE)"
+      zh: "电子及资讯工程学系（EIE），哲学博士"
+
+  - period: "2019.09 – 2022.03"
+    institution:
+      en: "KTH Royal Institute of Technology"
+      zh: "瑞典皇家理工学院（KTH）"
+    detail:
+      en: "M.S. in Communication Systems (COMM)"
+      zh: "通信系统（COMM），理学硕士"
+
+  - period: "2016.09 – 2020.06"
+    institution:
+      en: "Huazhong University of Science and Technology"
+      zh: "华中科技大学"
+    detail:
+      en: "B.E."
+      zh: "工学学士"
+
+experience:
+  - period: "2026.05 – 2026.08"
+    role:
+      en: "Research Intern"
+      zh: "实习研究员"
+    organization:
+      en: "Huawei"
+      zh: "华为"
+    location:
+      en: "Dongguan, Guangdong, China"
+      zh: "中国广东东莞"
+
+  - period: "2025.01 – 2025.07"
+    role:
+      en: "Visiting Student"
+      zh: "访问学生"
+    organization:
+      en: "University of Chicago (NOISE Lab)"
+      zh: "芝加哥大学（NOISE Lab）"
+    location:
+      en: "Chicago, IL, USA"
+      zh: "美国芝加哥"
+
+  - period: "2020.06 – 2020.09"
+    role:
+      en: "Android Developer"
+      zh: "Android 开发工程师"
+    organization:
+      en: "Meituan"
+      zh: "美团"
+    location:
+      en: "Beijing, China"
+      zh: "中国北京"
+
+services:
+  conferenceReviewer:
+    - "ICASSP 2026, 2027"
+    - "ICLR 2027"
+  journalReviewer:
+    - "IEEE Transactions on Dependable and Secure Computing (TDSC)"
+    - "IEEE Internet of Things Journal (IoTJ)"
+    - "Journal of Internet Technology"
+    - "Journal of Cybersecurity and Privacy"
+
+honors:
+  - date: "2024.12"
+    en: "Received RSAP Scholarship for the visiting research program at UChicago."
+    zh: "获得香港理工大学 RSAP 奖学金，资助赴芝加哥大学访学。"
