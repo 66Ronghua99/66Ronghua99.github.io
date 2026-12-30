@@ -64,6 +64,7 @@ experience:
 
 services:
   conferenceReviewer:
+    - "USENIX 2027 PC (AEC)"
     - "ICASSP 2026, 2027"
     - "ICLR 2027"
   journalReviewer:
