@@ -4,6 +4,10 @@
 # 支持在文本中使用 Markdown 链接，例如 [NDSS 2027](https://...)
 # ==============================================================================
 
+- date: "2026-12-30"
+  en: "I'm honored to serve as an AEC member of **USENIX Security 2027**. Thanks for the invitation!"
+  zh: "很荣幸受邀担任 **USENIX Security 2027** 制品评估委员会（AEC）成员！"
+
 - date: "2026-05-10"
   en: "Our **Mobius-Injection** paper was accepted to **NDSS 2027**! Thanks to Zi for involving me in the project."
   zh: "我们的 **Mobius-Injection** 论文被 **NDSS 2027** 录用！感谢 Zi 邀请参与本项目。"
